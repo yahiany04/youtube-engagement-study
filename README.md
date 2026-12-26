@@ -2,6 +2,8 @@
 
 [Open the interactive dashboard](https://yahiany04.github.io/youtube-engagement-study/)
 
+[Report (PDF)](publications/Playback-report.pdf) · [Presentation (PowerPoint)](publications/Playback-presentation.pptx) · [Analysis code](analysis/) · [16 figures](analysis/figures/) · [Study tables](analysis/results/)
+
 How do video length and posting frequency relate to likes and comments per view? This CSCI322 Team 28 project compares two independent samples of YouTube channels. The dashboard works in a browser with no installation, account, tracking or live API requests.
 
 | Study measure | Original sample | Follow-up |
@@ -13,7 +15,7 @@ How do video length and posting frequency relate to likes and comments per view?
 | Median gap at 5 minutes | +0.438 pp | +0.355 pp |
 | Posting frequency and mean engagement, Spearman ρ | −0.007 | −0.077 |
 
-Explore **[Inside a channel](https://yahiany04.github.io/youtube-engagement-study/#schedule)** to change the timing rules, inspect ranked changes and choose a pair in either six-period example. All comparisons are observational. The two cases were selected for coverage from the existing samples. The public site only includes numerical summaries.
+Explore **[Inside a channel](https://yahiany04.github.io/youtube-engagement-study/#schedule)** to change the timing rules, inspect ranked changes and choose a pair in either six-period example. All comparisons are observational. The two cases were selected for coverage from the existing samples. The interactive dashboard uses numerical summaries. The report and slides identify the two public case studies and omit student names and IDs.
 
 In **Compare**, vary the summary and interaction weights on the same videos. The main analysis uses medians for duration and arithmetic means for posting frequency. Double weighting is exploratory.
 
@@ -32,6 +34,10 @@ The site uses plain HTML, CSS, JavaScript and SVG. The bundled study.js contains
 
 ## Updating the dashboard
 
-Team members with the separate analysis package can run `python tools/build.py PATH_TO_RESULTS` to regenerate study.js from its result tables. This checks the paired counts, median differences and frequency sample sizes. The published site runs independently of that package. GitHub Pages serves the root of the main branch.
+Run **python tools/build.py analysis/results** at the repository root to regenerate study.js from the published tables. The builder checks sample sizes, paired comparisons and period estimates. The site works offline. GitHub Pages serves the root of the main branch.
+
+## Analysis and data access
+
+The [analysis folder](analysis/) contains the Python collectors, cleaning, statistical analysis, validation code, figures and selected results. The dashboard rebuild works from the public tables alone. A full rerun from individual uploads requires the two original API archives included in the local course package. Raw records, credentials and student details stay outside this repository.
 
 Display and interface typography use Bricolage Grotesque and DM Sans. See [font licenses](fonts/NOTICES.txt).

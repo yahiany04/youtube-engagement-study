@@ -1,0 +1,27 @@
+{
+  "candidate_channels": 300,
+  "kept": 206,
+  "below_minimum": 12,
+  "channels": 194,
+  "videos": 24388,
+  "unique_ids": 24388,
+  "valid": 23491,
+  "missing": 897,
+  "q1_pairs": 96,
+  "q2_channels": 192,
+  "top_three_upload_share_pct": 15.905363293422996,
+  "over_12h": 15,
+  "below_100_views": 59,
+  "q2_diagnostics": {
+    "unique_frequencies": 126,
+    "tied_channels": 105,
+    "min_loo_rho": -0.021867250733909438,
+    "max_loo_rho": 0.006867111004148804,
+    "min_loo_slope": 0.018275380974723855,
+    "max_loo_slope": 0.07225359666732743,
+    "highest_cook": 0.29504292507021673,
+    "above_4_over_n": 9,
+    "age_adjusted_slope": 0.044230943156711666,
+    "quadratic_p": 0.42558830980230655
+  }
+}

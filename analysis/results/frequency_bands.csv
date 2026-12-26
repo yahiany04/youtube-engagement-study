@@ -1,0 +1,9 @@
+band,size,median,sample
+<1,32,2.81383126677,original
+1 to <3,58,2.88969899966,original
+3 to <7,68,2.96713588106,original
+7 or more,34,2.39197490538,original
+<1,15,2.22504454319,followup
+1 to <3,33,2.46661439952,followup
+3 to <7,28,2.67185094516,followup
+7 or more,28,1.80876729974,followup

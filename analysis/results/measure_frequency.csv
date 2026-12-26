@@ -1,0 +1,17 @@
+sample,metric,stat,channels,rho
+original,standard,median,192,0.000864756349109
+original,standard,mean,192,-0.00711134927091
+original,double,median,192,-0.0133842240033
+original,double,mean,192,-0.0210390132936
+original,likes,median,192,0.0153587510005
+original,likes,mean,192,0.0112791357535
+original,comments,median,192,-0.160190590284
+original,comments,mean,192,-0.141394445482
+followup,standard,median,104,-0.0969495542083
+followup,standard,mean,104,-0.077221416231
+followup,double,median,104,-0.11404229463
+followup,double,mean,104,-0.0773174428625
+followup,likes,median,104,-0.100945329045
+followup,likes,mean,104,-0.0834898213482
+followup,comments,median,104,-0.267053886435
+followup,comments,mean,104,-0.17260787027

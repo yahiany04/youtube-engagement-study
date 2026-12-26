@@ -15,3 +15,16 @@
 !/fonts/NOTICES.txt
 !/fonts/DM-Sans-Variable.ttf
 !/fonts/Bricolage-Grotesque-Variable.ttf
+
+!/analysis/
+!/analysis/*.md
+!/analysis/*.py
+!/analysis/requirements*.txt
+!/analysis/src/
+!/analysis/src/*.py
+!/analysis/figures/
+!/analysis/figures/*.png
+!/analysis/results/
+!/publications/
+!/publications/Playback-report.pdf
+!/publications/Playback-presentation.pptx
