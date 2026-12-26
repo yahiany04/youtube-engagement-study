@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore how video duration and posting frequency relate to YouTube engagement in two independent samples.">
+<title>Playback · YouTube engagement study</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="study.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="shell header">
+<a class="brand" href="#overview"><img src="mark.svg" alt="" width="36" height="36">Playback</a>
+<nav aria-label="Study sections"><a href="#overview">Overview</a><a href="#duration">Video length</a><a href="#frequency">Posting frequency</a><a href="#methods">Methods</a></nav>
+<button class="export" id="export"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export CSV</button>
+</div></header>
+<main class="shell">
+<div class="intro"><div><div class="eyebrow">CSCI322 &nbsp; / &nbsp; TEAM 28 &nbsp; / &nbsp; SOCIAL MEDIA TRENDS</div>
+<h1 id="title">YouTube engagement</h1>
+<div class="sub" id="subtitle">Public uploads from 1 June to 23 November 2026</div></div>
+<div class="toggle" role="group" aria-label="Collection" id="samples"><button data-idx="0" aria-pressed="true">Original sample</button><button data-idx="1" aria-pressed="false">Follow-up</button></div></div>
+<div id="content"></div>
+<noscript>Enable JavaScript to explore the study.</noscript>
+<footer><span>Playback &nbsp; / &nbsp; Team 28 &nbsp; · &nbsp; Fall 2026</span><span>Source &nbsp; YouTube Data API v3 &nbsp; · &nbsp; <a href="#methods">Study methods</a></span></footer>
+</main>
+<div class="tooltip" role="status" id="tip" hidden></div>
+</body>
+</html>
