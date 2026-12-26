@@ -13,6 +13,8 @@ How do video length and posting frequency relate to likes and comments per view?
 | Median gap at 5 minutes | +0.438 pp | +0.355 pp |
 | Posting frequency and mean engagement, Spearman ρ | −0.007 | −0.077 |
 
+Open **[Compare](https://yahiany04.github.io/youtube-engagement-study/#measures)** to switch between mean and median, equal and double comment weights, likes and comments. Each definition uses the same complete videos. The chart reports the median across creators of their shorter minus longer differences. A comment weight of two is illustrative. The combined measures show no clear frequency trend. Comments alone gave more negative correlations, an exploratory finding. The quality table uses the primary measures regardless of the controls. The separate Erza3 case also supports a mean/median switch. Compare exports both samples and the named example for the chosen settings.
+
 Open **Video length** and switch between one and five minutes. In the original sample, select the same 61 channels to see whether the direction changes even when the set of creators stays fixed. In **Posting frequency**, each dot represents one channel. The Methods page explains the samples and exports their summary estimates together.
 
 ## How to interpret the data
