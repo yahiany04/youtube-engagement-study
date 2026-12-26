@@ -1,4 +1,4 @@
-﻿# Playback · YouTube engagement
+# Playback · YouTube engagement
 
 [Open the interactive dashboard](https://yahiany04.github.io/youtube-engagement-study/)
 
@@ -30,3 +30,5 @@ The site uses plain HTML, CSS, JavaScript and SVG. The bundled study.js contains
 ## Updating the dashboard
 
 Team members with the separate analysis package can run `python tools/build.py PATH_TO_RESULTS` to regenerate study.js from its result tables. This checks the paired counts, median differences and frequency sample sizes. The published site runs independently of that package. GitHub Pages serves the root of the main branch.
+
+Display and interface typography use Bricolage Grotesque and DM Sans. See [font licenses](fonts/NOTICES.txt).

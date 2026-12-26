@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" fill="none">
+<defs>
+<linearGradient id="case" x2=".2" y2="1"><stop stop-color="#828add"/><stop offset=".52" stop-color="#505bb3"/><stop offset="1" stop-color="#383f8c"/></linearGradient>
+<linearGradient id="edge" x2=".4" y2="1"><stop stop-color="#35376d"/><stop offset="1" stop-color="#242844"/></linearGradient>
+<linearGradient id="screen" x2=".7" y2=".6"><stop stop-color="#333755"/><stop offset="1" stop-color="#1c2134"/></linearGradient>
+<linearGradient id="peach" x2=".1" y2="1"><stop stop-color="#ffdcad"/><stop offset="1" stop-color="#ffa47a"/></linearGradient>
+<filter id="soft" x="-60%" width="220%" y="-150%" height="400%"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<ellipse cx="243" cy="330" rx="156" ry="15" fill="#24253c" opacity=".21" filter="url(#soft)"/>
+<g transform="translate(69 69) rotate(-7 170 120)">
+<rect x="4" y="13" width="339" height="231" rx="36" fill="url(#edge)"/>
+<rect width="339" height="230" rx="36" fill="url(#case)" stroke="#969be0" stroke-width="2"/>
+<rect x="17" y="17" width="305" height="162" rx="23" fill="url(#screen)" stroke="#363979" stroke-width="5"/>
+<path d="M39 156L122 25H74L31 99Z" fill="white" opacity=".035"/>
+<circle cx="170" cy="103" r="57" fill="#11162a"/><circle cx="169" cy="97" r="56" fill="url(#peach)" stroke="#ffe3cc" stroke-width="2"/>
+<path d="M155 75Q155 67 162 71L199 94Q205 98 199 102L162 124Q155 128 155 120Z" fill="#282c48"/>
+<path d="M35 203H302" stroke="#2e3571" stroke-width="9" stroke-linecap="round"/><path d="M35 202H215" stroke="#ffbd91" stroke-width="7" stroke-linecap="round"/>
+<circle cx="215" cy="205" r="12" fill="#32346d"/><circle cx="215" cy="201" r="12" fill="#fff0d2"/>
+</g>
+<g transform="translate(327 23) rotate(9 54 52)"><rect y="7" width="114" height="99" rx="24" fill="#47675e"/><rect width="114" height="99" rx="24" fill="#c3e5bf" stroke="#e5f6d9" stroke-width="2"/><path d="M29 72V55M56 72V39M83 72V24" stroke="#314945" stroke-width="15" stroke-linecap="round"/></g>
+<g transform="translate(29 211) rotate(-12 54 49)"><path d="M28 6H93Q119 6 119 32V69Q119 94 96 94H66L42 112Q36 116 36 108V94H28Q4 94 4 69V32Q4 6 28 6Z" fill="#bf674c"/><path d="M25 0H90Q116 0 116 26V62Q116 87 93 87H63L39 105Q33 109 33 101V87H25Q1 87 1 62V26Q1 0 25 0Z" fill="url(#peach)" stroke="#ffddae" stroke-width="2"/><g fill="#393954"><circle cx="32" cy="44" r="7"/><circle cx="58" cy="44" r="7"/><circle cx="84" cy="44" r="7"/></g></g></svg>

@@ -1,8 +1,8 @@
-﻿'use strict';
+'use strict';
 const D=window.STUDY, $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const fmt=n=>n.toLocaleString('en-US'), num=(v,n=3)=>v.toFixed(n).replace('-','−');
 const gap=v=>(v>0?'+':'')+num(v), ci=r=>num(r.low)+' to '+num(r.high), prob=p=>p<.001?'&lt;0.001':num(p);
-const color=v=>v>0?'#087361':'#cb5837';
+const color=v=>v>0?'#4852a5':'#b94b29';
 let sample=0, cut=300, fixed=false, section='overview';
 const pages={overview:'YouTube engagement',duration:'Video length',frequency:'Posting frequency',methods:'Study methods'};
 const intro={overview:'Public uploads from 1 June to 23 November 2026',duration:'Do shorter videos get more likes and comments per view?',frequency:'Do channels that post more often earn higher average engagement?',methods:'Two independent samples, one publication window and a separate case study.'};
@@ -22,7 +22,7 @@ function draw(id,label,kind,rows){
  const w=Math.max(235,Math.floor(el.clientWidth)), h=w<400?234:260;
  const l=kind==='scatter'?38:36,r=w-12,top=22,bt=h-39,fw=r-l,fh=bt-top;
  let svg='<svg role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'">';
- const line=(x,y,x2,y2,strong=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(strong?'#819992':'#dfe8e3')+'" stroke-width="'+(strong?1.2:1)+'"/>';
+ const line=(x,y,x2,y2,strong=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(strong?'#8a8ca6':'#dedfe9')+'" stroke-width="'+(strong?1.2:1)+'"/>';
  const text=(x,y,t,anchor='middle',fill='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" '+(fill?'class="bold" style="fill:'+fill+'"':'')+'>'+t+'</text>';
  if(kind==='scatter'){
   const max=sample?256:64, ymax=sample?16:14;
@@ -30,7 +30,7 @@ function draw(id,label,kind,rows){
   for(let j=0;j<=ymax;j+=sample?4:2)svg+=line(l,y(j),r,y(j))+text(l-8,y(j)+4,j+'%','end');
   const ticks=sample?[.5,2,8,32,128]:[.5,1,2,4,8,16,32,64];
   ticks.forEach((v,i)=>{if(!sample&&w<360&&i%2)return;svg+=text(x(v),bt+19,v)});
-  rows.forEach(([a,b])=>svg+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="'+(w<380?3.4:4.2)+'" fill="#117e70" fill-opacity=".69" stroke="white" stroke-width=".65" data-tip="'+num(a,2)+' uploads/week · '+num(b,2)+'% engagement"/>');
+  rows.forEach(([a,b])=>svg+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="'+(w<380?3.4:4.2)+'" fill="#4852a5" fill-opacity=".69" stroke="white" stroke-width=".65" data-tip="'+num(a,2)+' uploads/week · '+num(b,2)+'% engagement"/>');
   svg+=text((l+r)/2,h-1,'Uploads per week (log scale)');
  }else if(kind==='contrast'){
   const y=v=>top+(0.65-v)*fh/1.3;
@@ -38,13 +38,13 @@ function draw(id,label,kind,rows){
   const step=fw/rows.length,bw=Math.min(80,step*.59);
   rows.forEach((a,i)=>{
    const x=l+step*(i+.5),v=a.median_pp,c=color(v),detail=a.seconds/60+' min · '+a.n+' channels · 95% CI '+ci(a)+' pp';
-   svg+='<rect data-cut="'+a.seconds+'" tabindex="0" role="button" aria-label="Explore '+detail+'" data-tip="'+detail+'" x="'+(x-bw/2)+'" y="'+Math.min(y(v),y(0))+'" width="'+bw+'" height="'+Math.abs(y(v)-y(0))+'" rx="4" fill="'+c+'"/>';
+   svg+='<rect class="'+(v<0?'negative':'positive')+'" data-cut="'+a.seconds+'" tabindex="0" role="button" aria-label="Explore '+detail+'" data-tip="'+detail+'" x="'+(x-bw/2)+'" y="'+Math.min(y(v),y(0))+'" width="'+bw+'" height="'+Math.abs(y(v)-y(0))+'" rx="4" fill="'+c+'"/>';
    svg+=text(x,y(v)+(v<0?16:-7),gap(v),'middle',c)+text(x,bt+22,(a.seconds/60)+' min');
   });
  }else{
   const lo=Math.floor(Math.min(...rows)),hi=Math.ceil(Math.max(...rows)),y=v=>top+(hi-v)*fh/(hi-lo),bw=fw/rows.length;
   for(const v of [...new Set([lo,Math.round(lo/2),0,Math.round(hi/2),hi])])svg+=line(l,y(v),r,y(v),v===0)+text(l-6,y(v)+4,v,'end');
-  rows.forEach((v,i)=>{svg+='<rect data-tip="Channel rank '+(i+1)+' · '+gap(v)+' pp" x="'+(l+i*bw)+'" y="'+Math.min(y(v),y(0))+'" width="'+Math.max(1,bw*.85)+'" height="'+Math.abs(y(v)-y(0))+'" fill="'+color(v)+'"/>'});
+  rows.forEach((v,i)=>{svg+='<rect class="'+(v<0?'negative':'positive')+'" data-tip="Channel rank '+(i+1)+' · '+gap(v)+' pp" x="'+(l+i*bw)+'" y="'+Math.min(y(v),y(0))+'" width="'+Math.max(1,bw*.85)+'" height="'+Math.abs(y(v)-y(0))+'" fill="'+color(v)+'"/>'});
   svg+=text((l+r)/2,bt+23,'Channels ranked by difference');
  }
  el.innerHTML=svg+'</svg>';
