@@ -4,8 +4,8 @@ const fmt=n=>n.toLocaleString('en-US'), num=(v,n=3)=>v.toFixed(n).replace('-','�
 const gap=v=>(v>0?'+':'')+num(v), ci=r=>num(r.low)+' to '+num(r.high), prob=p=>p<.001?'&lt;0.001':num(p);
 const color=v=>v>0?'#4852a5':'#b94b29';
 let sample=0, cut=300, fixed=false, section='overview';
-const pages={overview:'YouTube engagement',duration:'Video length',frequency:'Posting frequency',measures:'Compare measures',methods:'Study methods'};
-const intro={overview:'Public uploads from 1 June to 23 November 2026',duration:'Do shorter videos get more likes and comments per view?',frequency:'Do channels that post more often earn higher average engagement?',measures:'Change one assumption and see both samples side by side.',methods:'Two independent samples, one publication window and a separate case study.'};
+const pages={overview:'YouTube engagement',duration:'Video length',frequency:'Posting frequency',schedule:'Inside a channel',measures:'Compare measures',methods:'Study methods'};
+const intro={overview:'Public uploads from 1 June to 23 November 2026',duration:'Do shorter videos get more likes and comments per view?',frequency:'Do channels that post more often earn higher average engagement?',measures:'Change one assumption and see both samples side by side.',methods:'Two separate samples and one 176-day publication window.',schedule:'When a creator posts more often, how does engagement change?'};
 function metric(title,value,caption){
  return '<div class="stat"><div>'+title+'</div><b>'+value+'</b><small>'+caption+'</small></div>';
 }
@@ -25,7 +25,7 @@ function draw(id,label,kind,rows){
  const line=(x,y,x2,y2,strong=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(strong?'#8a8ca6':'#dedfe9')+'" stroke-width="'+(strong?1.2:1)+'"/>';
  const text=(x,y,t,anchor='middle',fill='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" '+(fill?'class="bold" style="fill:'+fill+'"':'')+'>'+t+'</text>';
  if(kind==='scatter'){
-  const max=sample?256:64, ymax=sample?16:14;
+  const max=sample?256:64, ymax=Math.max(sample?16:14,Math.ceil(Math.max(...rows.map(v=>v[1]))/4)*4);
   const x=v=>l+fw*Math.log2(v/.32)/Math.log2(max*1.14/.32), y=v=>bt-fh*v/ymax;
   for(let j=0;j<=ymax;j+=sample?4:2)svg+=line(l,y(j),r,y(j))+text(l-8,y(j)+4,j+'%','end');
   const ticks=sample?[.5,2,8,32,128]:[.5,1,2,4,8,16,32,64];
@@ -49,20 +49,54 @@ function draw(id,label,kind,rows){
  }
  el.innerHTML=svg+'</svg>';
 }
-let mode='standard', summary='median', exampleStat='median';
+let mode='standard', summary='median';
 const labels={standard:'Likes + comments',double:'Comments ×2',likes:'Likes only',comments:'Comments only'};
 const selections={median:'Median',mean:'Mean'};
 function choose(key,options,active,title){
  return '<div class="toggle mini" role="group" aria-label="'+title+'">'+Object.entries(options).map(([value,label])=>'<button type="button" data-option="'+key+'" data-value="'+value+'" aria-pressed="'+(active===value)+'">'+label+'</button>').join('')+'</div>';
 }
-function separateCase(lab=false){
- const m=lab?mode:'standard', stat=lab?summary:exampleStat;
- const r=D.cases[m+'_'+stat], unit=m==='double'?'':'%';
- const title=r.gap>0?'Erza3’s shorter videos led':r.gap<0?'Erza3’s longer videos led':'Erza3’s rates were equal';
- return '<section class="card case"><div class="kicker">Case study · outside both samples</div><h2>'+title+(Math.abs(r.gap)<.15?' slightly':'')+'</h2><p>The football channel had 419 measurable uploads. This comparison always uses a five-minute cutoff.</p>'+
- (lab?'':choose('example',selections,stat,'Erza3 summary'))+
- '<div class="two"><div><small>Up to 5 minutes</small><b>'+num(r.shorter,2)+unit+'</b></div><div><small>Over 5 minutes</small><b>'+num(r.longer,2)+unit+'</b></div></div><p class="muted">'+selections[stat]+' · '+labels[m]+' per 100 views · '+r.short_n+' shorter and '+r.long_n+' longer videos</p><strong>Gap '+gap(r.gap)+(m==='double'?' weighted points':' pp')+'</strong></section>';
+let rule=0, pair=0, rank=50;
+const tests=['3+ rates','5+ rates','Shift 8 days'];
+function pulse(s){
+ const r=s.periods[0];
+ return '<section class="card case"><div class="kicker">Inside the same channel &nbsp; / &nbsp; Q2</div><div class="line"><h2>Does a busier month help?</h2><a class="arrow" href="#schedule" aria-label="Explore posting periods">↗</a></div><p>We compared adjacent four-week periods, giving every creator one vote.</p>'+split(r)+'<a class="compare-link" href="#schedule">Explore all six periods →</a></section>';
 }
+function split(r){
+ return '<div class="split" aria-hidden="true"><span style="width:'+r.higher*100/r.channels+'%"></span></div><div class="line counts"><b>'+r.higher+' higher</b><b>'+r.lower+' lower</b></div><p>Busier periods had an average change of <strong>'+gap(r.gap)+' pp</strong> across '+r.channels+' creators.</p>';
+}
+function timing(s){
+ const r=s.periods[rule], c=s.profile;
+ const a=c[2*pair],b=c[2*pair+1], busy=a.uploads>b.uploads?a:b,quiet=busy===b?a:b;
+ const dates=['1 Jun','29 Jun','27 Jul','24 Aug','21 Sep','19 Oct'];
+ const pane=card('Change the comparison','Six non-overlapping 28-day periods make three pairs. We skip tied counts and periods with too few usable rates.',
+ '<div class="toggle mini tabs" role="group" aria-label="Period rule">'+tests.map((t,i)=>'<button data-rule="'+i+'" aria-pressed="'+(i===rule)+'">'+t+'</button>').join('')+'</div>'+
+ '<p class="muted">'+(rule===2?'9 June – 23 November · 3+ rates per period':'1 June – 15 November · '+r.minimum+'+ rates per period')+'</p>'+split(r)+
+ '<div class="insight">'+r.pairs+' pairs · 95% interval <b>'+ci(r)+' pp</b>. '+(r.low>0||r.high<0?'The interval excludes zero for this choice of dates and threshold.':'The interval includes zero.')+' The sign test counts wins rather than their size (adjusted p = '+num(r.holm_p)+').</div>');
+ const distribution=card('A different response for each creator','One bar per channel, ranked by change in percentage points. Move the slider to inspect a channel.',chart('scheduleBars')+
+ '<div class="legend"><span>Busier period higher</span><span>Quieter period higher</span></div><input type="range" min="1" max="'+r.channels+'" value="'+Math.round(1+(r.channels-1)*rank/100)+'" id="rank" aria-label="Creator rank"><div class="line"><span id="rankID"></span><strong id="rankGap"></strong></div>');
+ const profile='<section class="card feature"><div class="kicker">Coverage case &nbsp; / &nbsp; '+(sample?'Follow-up':'Original sample')+'</div><h2>Six periods, one creator</h2><p>For each sample we chose the channel with the most uploads in its quietest period among creators with complete counts and three unequal pairs. We selected by coverage. Dates here always start on 1 June.</p><div class="selectPairs">'+[0,1,2].map(i=>'<button data-pair="'+i+'" aria-pressed="'+(pair===i)+'">Pair '+(i+1)+'</button>').join('')+'</div>'+
+ '<div class="periods">'+c.map((v,i)=>'<button data-pair="'+Math.floor(i/2)+'" aria-label="'+dates[i]+', '+v.uploads+' uploads, '+num(v.rate,2)+' percent" class="'+(Math.floor(i/2)===pair?'marked':'')+'"><b>'+fmt(v.uploads)+'</b><div class="col"><i style="height:'+100*v.uploads/Math.max(...c.map(a=>a.uploads))+'%"></i></div><small>'+dates[i]+'</small><span>'+num(v.rate,2)+'%</span></button>').join('')+'</div><p class="muted">Bar height shows upload count. Below each bar is the mean engagement rate for the period starting on that date.</p>'+
+ '<div class="caseResult" aria-live="polite"><strong>'+gap(busy.rate-quiet.rate)+' pp</strong><span>With '+fmt(busy.uploads-quiet.uploads)+' more uploads, engagement went from '+num(quiet.rate,2)+'% in the quieter period to '+num(busy.rate,2)+'% in the busier one.</span></div></section>';
+ const q=s.model;
+ return grid(pane,distribution)+grid(profile,card('How much depends on the calendar?','Busier minus quieter, in percentage points. Each creator contributes the average of their pair differences.',
+ table(['Rule','All rates','Flagged rates held out','Median check'],s.periods.map((v,i)=>[tests[i],gap(v.gap),gap(v.masked),gap(v.robust)]))+
+ '<p>'+(sample?'Two videos had more likes than views. Shifting the dates brings their channel into a comparison where those rates can reverse the overall sign.':'Moving the start date eight days changes the direction of the estimate. Calendar timing and video age can matter.')+'</p><p>Older videos had longer to earn engagement. The comparisons are exploratory and cannot show what changing a schedule would cause.</p><div class="insight"><strong>Across creators</strong> An adjusted doubling in posting frequency corresponds to '+gap(q.estimate)+' pp (95% interval '+ci(q)+'). This separate estimate accounts for audience size, language, topic, upload spacing and video mix.</div>'));
+}
+function markRank(){
+ const input=$('#rank');if(!input)return;
+ const n=+input.value, v=D.samples[sample].periods[rule].diff[n-1];
+ $('#rankID').textContent='Rank '+n+' of '+input.max;
+ $('#rankGap').textContent=gap(v)+' pp';
+ all('#scheduleBars rect').forEach((r,i)=>r.classList.toggle('picked',i===n-1));
+}
+document.addEventListener('input',e=>{if(e.target.id==='rank'){rank=100*(+e.target.value-1)/(+e.target.max-1);markRank()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-rule],[data-pair],#scheduleBars rect');if(!b)return;
+ if(b.hasAttribute('data-rule')){rule=Number(b.dataset.rule);render();document.querySelector('[data-rule="'+rule+'"]').focus({preventScroll:true})}
+ else if(b.hasAttribute('data-pair')){pair=Number(b.dataset.pair);render();document.querySelector('.selectPairs [data-pair="'+pair+'"]').focus({preventScroll:true})}
+ else {const slider=$('#rank');slider.value=all('#scheduleBars rect').indexOf(b)+1;slider.dispatchEvent(new Event('input',{bubbles:true}))}
+});
+
 function meters(rows,max){
  return rows.map(([label,v])=>'<div class="meter"><span>'+label+'</span><span class="track" aria-hidden="true"><i style="left:'+ (50+Math.min(0,v)*49/max)+'%;width:'+Math.abs(v)*49/max+'%;background:'+color(v)+'"></i></span><b>'+gap(v)+'</b></div>').join('');
 }
@@ -84,7 +118,7 @@ function measures(s){
  const both=card('Did the five-minute result repeat?','Each cell shows a shorter minus longer difference in '+units+'.',
  table(['Sample','Pairs','Gap'],[[sample?'Follow-up':'Original',five.pairs,gap(five.gap)],[sample?'Original':'Follow-up',second.pairs,gap(second.gap)]])+
  '<p>Likes accounted for '+num(s.audit.like_share,2)+'% of all recorded interactions in this sample. A combined rate can hide a different pattern for comments.</p><p class="muted">These comparisons are exploratory. The cutoff uses duration alone, independent of YouTube format labels.</p>');
- return control+grid(duration,fre)+grid(both,separateCase(true))+qualityCard(s);
+ return control+grid(duration,fre)+grid(both,pulse(s))+qualityCard(s);
 }
 function qualityCard(s){
  const q=s.quality,a=s.audit;
@@ -98,7 +132,7 @@ document.addEventListener('click',e=>{
  const {option,value}=b.dataset;
  if(option==='mode')mode=value;
  if(option==='summary')summary=value;
- if(option==='example')exampleStat=value;
+
  render();
  document.querySelector('[data-option="'+option+'"][data-value="'+value+'"]').focus({preventScroll:true});
 });
@@ -117,8 +151,8 @@ function render(){
  const compare=card('Did the result repeat?','The two samples use different creators and collection dates.',
    table(['Measure','Original','Follow-up'],[60,300].map(k=>[k/60+' min gap',...D.samples.map(g=>gap(g.cuts.find(a=>a.seconds===k).median_pp)+' pp')]).concat([['Frequency ρ',...D.samples.map(g=>num(g.freq.rho))]]))+'<a class="link" href="#measures">Explore mean, median and weights →</a>');
  let html='';
- if(section==='measures'){html=measures(s)}else if(section==='overview'){
-  html='<div class="stats">'+metric('Eligible videos',fmt(s.videos),'At least 10 per channel')+metric('Channels',s.channels,'Across five topics')+metric('Measurable videos',fmt(s.valid),num(100*s.valid/s.videos,1)+'% with both counts')+metric('Five-minute gap',gap(chosenForFive(s))+' pp','Shorter minus longer')+'</div>'+grid(lengthChart,frequencyChart)+grid(compare,separateCase());
+ if(section==='schedule'){html=timing(s)}else if(section==='measures'){html=measures(s)}else if(section==='overview'){
+  html='<div class="stats">'+metric('Eligible videos',fmt(s.videos),'At least 10 per channel')+metric('Channels',s.channels,'Across five topics')+metric('Measurable videos',fmt(s.valid),num(100*s.valid/s.videos,1)+'% with both counts')+metric('Five-minute gap',gap(chosenForFive(s))+' pp','Shorter minus longer')+'</div>'+grid(lengthChart,frequencyChart)+grid(compare,pulse(s));
  }else if(section==='duration'){
   const controls='<div class="toggle mini" role="group" aria-label="Duration cutoff">'+rows.map(r=>'<button data-cut="'+r.seconds+'" aria-pressed="'+(r.seconds===cut)+'">'+r.seconds/60+' min</button>').join('')+'</div>'+
    (!sample?'<label class="check"><input id="fixed" type="checkbox" '+(fixed?'checked':'')+'>Keep the same 61 channels at every cutoff</label>':'<p class="muted">Two cutoffs were tested in the follow-up.</p>');
@@ -128,13 +162,13 @@ function render(){
   const dist=card('Within each channel','Shorter minus longer median engagement, in points',chart('pairs')+'<div class="legend"><span>Shorter led</span><span>Longer led</span></div>');
   html=grid(view,dist)+card('How the boundary changes the answer','The channel set can change when the cutoff moves. This is a duration split, independent of the YouTube Shorts label.',
     table(['Cutoff','Channels','Shorter led','Median gap','95% interval (pp)','Adjusted sign p'],s.cuts.filter(r=>r.fixed===fixed).map(r=>[r.seconds/60+' min',r.n,r.higher,gap(r.median_pp)+' pp',ci(r),prob(r.sign_p_holm)])))+
-    grid(card('Likes and comments','Five-minute cutoff · complete videos only',table(['Interaction','Shorter led','Median gap'],['likes','comments'].map(k=>{const r=s.checks[k+'_median'].cuts.find(c=>c.seconds===300);return [labels[k],r.higher+' of '+r.pairs,gap(r.gap)+' pp']}))+'<p>Shorter videos led for likes per view. Longer videos tended to attract more comments per view.</p>'),separateCase());
+    grid(card('Likes and comments','Five-minute cutoff · complete videos only',table(['Interaction','Shorter led','Median gap'],['likes','comments'].map(k=>{const r=s.checks[k+'_median'].cuts.find(c=>c.seconds===300);return [labels[k],r.higher+' of '+r.pairs,gap(r.gap)+' pp']}))+'<p>Shorter videos led for likes per view. Longer videos tended to attract more comments per view.</p>'),pulse(s));
  }else if(section==='frequency'){
   const a=D.spacing;
   html=grid(frequencyChart.replace(/<a class="arrow".*?<\/a>/,''),card('How strong is the relationship?','Equal weight for every measurable channel',
    '<div class="two"><div><small>Spearman ρ</small><b>'+num(f.rho)+'</b></div><div><small>Two-sided p</small><b>'+num(f.p)+'</b></div></div><p class="lead">A weak relationship in either direction remains possible.</p><p>We counted all eligible uploads and averaged each channel’s measurable engagement rates. '+(s.channels-n)+' channels had no complete rates.</p><p class="muted">A comparison between creators cannot predict what will happen when one creator changes their schedule.</p>'))+
-    grid(card('What about smaller upload counts?','Original sample · sensitivity analysis',table(['Minimum uploads','Channels','ρ','p'],D.expanded.map(r=>[r.min_uploads,r.q2,num(r.rho),num(r.p)]))+'<p>Including less-active creators leaves the estimate close to zero.</p>'),
-    card('Spacing between uploads','Original sample · exploratory analysis',table(['Spacing group','Median of channel means'],['Most regular','Middle third','Most irregular'].map((k,i)=>[k,num([a.regular_pct,a.middle_pct,a.irregular_pct][i],2)+'%']))+'<p>Only the middle and most irregular groups differed after Holm correction (p = '+num(D.pairwise,4)+'). Spacing and weekly upload count measure different things.</p>'));
+    grid(pulse(s),card('What about smaller upload counts?','Original sample · sensitivity analysis',table(['Minimum uploads','Channels','ρ','p'],D.expanded.map(r=>[r.min_uploads,r.q2,num(r.rho),num(r.p)]))+'<p>Including less-active creators leaves the estimate close to zero.</p>'))+
+    card('Spacing between uploads','Original sample · exploratory analysis',table(['Spacing group','Median of channel means'],['Most regular','Middle third','Most irregular'].map((k,i)=>[k,num([a.regular_pct,a.middle_pct,a.irregular_pct][i],2)+'%']))+'<p>Only the middle and most irregular groups differed after Holm correction (p = '+num(D.pairwise,4)+'). Spacing and weekly upload count measure different things.</p>');
  }else{
   html=card('From public uploads to two samples','Both collections use the same 176-day publication window. We kept the estimates separate.',
     table(['Stage','Original · 24 Dec 2026','Follow-up · 26 Dec 2026'],[['Candidate channels','300','1,287'],['Selected for collection','206','108'],['At least 10 uploads','194','106'],['Eligible videos','24,388','25,988'],['Measurable videos','23,491','25,480'],['Five-minute pairs','96','50'],['Frequency analysis','192','104']]))+
@@ -144,7 +178,8 @@ function render(){
    ['How do we compare video lengths?','We subtract each channel’s median above the cutoff from its median at or below it. We then take the median across channels. A gap of +1 percentage point (pp) could mean 3% versus 2%. We used sign and signed-rank tests with Holm adjustments across eight original comparisons and two follow-up comparisons, separately for each test.'],
    ['What does the frequency chart show?','Each dot is a channel average. The horizontal axis shows uploads per week on a logarithmic scale. Spearman correlation compares ranks, accounting for tied posting counts. The 95% intervals use 10,000 paired channel resamples. We cannot infer causation from these snapshots.'],
    ['Why use both mean and median?','Unusually high rates can pull up the mean. The original videos had a mean of 2.86% and a median of 2.17%. We use medians for typical differences within a channel, and arithmetic means to answer the average engagement question. Compare lets you vary both choices on videos with complete counts. A double weight on comments is an illustrative assumption.'],
-   ['What is included in this site?','Only numerical summaries and channel-level measurements without channel IDs are embedded. The named Erza3 example was selected separately and excluded from both samples. Its 419 eligible videos matched a second playlist traversal. The public counter exceeded playlist coverage by four. Compare exports both samples for your selected measure plus the separate Erza3 gap. Methods exports both primary analyses.']
+   ['How did we compare busier periods?','We compare six consecutive 28-day periods as three adjacent pairs. At least three measurable videos per period and unequal counts are required. We calculate busier minus quieter average engagement within each pair, then average pairs within creators and creators within a sample. We repeat with five rates or a later start. Sign tests use Holm adjustment over all six checks. Intervals are pointwise.'],
+   ['How were the two examples chosen?','We required all six periods to have at least three uploads, complete counts and unequal posting totals within each pair. Among those channels, we selected the one with the highest upload count in its quietest period. The channel in each illustration already belongs to its sample. The site contains statistical summaries without names, channel IDs or video records.']
   ].map(([a,b],i)=>'<details '+(i===0?'open':'')+'><summary>'+a+'</summary><p>'+b+'</p></details>').join('')+'</section>';
  }
  $('#content').innerHTML=html;
@@ -157,6 +192,7 @@ function paint(){
  const s=D.samples[sample];
  draw('bars','Median gap at each duration cutoff','contrast',s.cuts.filter(r=>!r.fixed));
  draw('scatter','Weekly uploads and mean engagement percentage','scatter',s.points);
+ if(section==='schedule'){draw('scheduleBars','Ranked engagement differences between periods','pairs',s.periods[rule].diff);markRank()}
  if(section==='duration')draw('pairs','Ranked differences at '+cut/60+' minutes','pairs',s.cuts.find(r=>r.seconds===cut&&r.fixed===fixed).diff);
 }
 function route(){
@@ -184,16 +220,21 @@ $('#export').onclick=()=>{
  D.samples.forEach((g,i)=>{
   if(section!=='methods'&&section!=='measures'&&i!==sample)return;
   const label=i?'Follow-up':'Original';
+  if(section==='schedule'){
+   g.periods.forEach((r,j)=>rows.push([label,tests[j],'',r.channels,r.gap,'percentage points',r.low,r.high,'Holm-adjusted sign',r.holm_p]));
+   rows.push([label,'Adjusted change per doubling','',g.points.length,g.model.estimate,'percentage points',g.model.low,g.model.high,'HC3','']);
+   return;
+  }
   if(section==='measures'){
    const k=mode+'_'+summary, report=g.checks[k], unit=mode==='double'?'weighted points per 100 views':'percentage points';
    report.cuts.forEach(r=>rows.push([label,k+' median of gaps',r.seconds/60,r.pairs,r.gap,unit,'','','exploratory','']));
    rows.push([label,k+' frequency','',report.channels,report.rho,'rank correlation','','','exploratory','']);
-   if(!i)rows.push(['Erza3',k+' separate case',5,1,D.cases[k].gap,unit,'','','descriptive','']);
+
    return;
   }
   g.cuts.forEach(c=>rows.push([label,c.fixed?'Fixed channels':'Eligible channels',c.seconds/60,c.n,c.median_pp,'percentage points',c.low,c.high,'Holm-adjusted sign',c.sign_p_holm]));
   rows.push([label,'Frequency','',g.points.length,g.freq.rho,'rank correlation',g.freq.low,g.freq.high,'Spearman',g.freq.p]);
  });
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='playback-'+(section==='measures'?mode+'-'+summary:section==='methods'?'both':sample?'follow-up':'original')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='playback-'+(section==='schedule'?'schedule-'+sample:section==='measures'?mode+'-'+summary:section==='methods'?'both':sample?'follow-up':'original')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 route();

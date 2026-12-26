@@ -13,7 +13,9 @@ How do video length and posting frequency relate to likes and comments per view?
 | Median gap at 5 minutes | +0.438 pp | +0.355 pp |
 | Posting frequency and mean engagement, Spearman ρ | −0.007 | −0.077 |
 
-Open **[Compare](https://yahiany04.github.io/youtube-engagement-study/#measures)** to switch between mean and median, equal and double comment weights, likes and comments. Each definition uses the same complete videos. The chart reports the median across creators of their shorter minus longer differences. A comment weight of two is illustrative. The combined measures show no clear frequency trend. Comments alone gave more negative correlations, an exploratory finding. The quality table uses the primary measures regardless of the controls. The separate Erza3 case also supports a mean/median switch. Compare exports both samples and the named example for the chosen settings.
+Explore **[Inside a channel](https://yahiany04.github.io/youtube-engagement-study/#schedule)** to change the timing rules, inspect ranked changes and choose a pair in either six-period example. All comparisons are observational. The two cases were selected for coverage from the existing samples. The public site only includes numerical summaries.
+
+In **Compare**, vary the summary and interaction weights on the same videos. The main analysis uses medians for duration and arithmetic means for posting frequency. Double weighting is exploratory.
 
 Open **Video length** and switch between one and five minutes. In the original sample, select the same 61 channels to see whether the direction changes even when the set of creators stays fixed. In **Posting frequency**, each dot represents one channel. The Methods page explains the samples and exports their summary estimates together.
 
@@ -21,7 +23,6 @@ Open **Video length** and switch between one and five minutes. In the original s
 
 Engagement is 100 × (likes + comments) / views. Gaps are shorter minus longer median engagement in percentage points within each channel, summarized across paired channels. The sign reverses between one and five minutes. Neither sample shows a clear monotonic relationship between posting frequency and average engagement. These are associations in selected channels. No causal effect or universally optimal schedule can be inferred.
 
-Public uploads cover 1 June through 23 November 2026 UTC. Counts were collected separately on 24 and 26 December 2026 with the [YouTube Data API v3](https://developers.google.com/youtube/v3/getting-started). The named Erza3 example is separate from both samples.
 
 ## Run locally
 
